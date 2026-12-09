@@ -41,6 +41,7 @@ alias mrdiff='diff <(ls) <(sed -nE "s/\[(.*)\]/\1/p" .mrconfig | sort)'
 
 # jj https://github.com/jj-vcs/jj
 alias jj_push_trunk='jj bookmark move trunk --to @- && jj git push'
+alias jbap='jj b a && jj push' # same as above, using some jj subcommand aliases
 
 # 'system' utils
 alias serve='python3 -m http.server'
