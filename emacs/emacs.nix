@@ -104,6 +104,7 @@
     typescript-mode
     undo-fu
     unfill
+    unison-ts-mode
     vc-jj
     w3m
     web-mode

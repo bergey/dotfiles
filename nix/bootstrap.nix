@@ -261,6 +261,13 @@ in with pkgs; {
     FONTCONFIG_FILE = makeFontsConf { fontDirectories = texlive.tex-gyre.pkgs; };
   };
 
+  unison = mkBootstrap {
+    name = "unison";
+    paths = [
+      unison-ucm
+    ];
+  };
+
   vcs = mkBootstrap {
     name = "vcs";
     paths = [

@@ -105,4 +105,8 @@
 (use-package bsv-mode
   :mode (rx ".bsv" string-end))
 
+(use-package unison-ts-mode
+  :mode ("\\.u\\'" "\\.unison\\'")
+  )
+
 (provide 'bergey-languages)
