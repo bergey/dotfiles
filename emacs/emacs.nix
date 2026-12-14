@@ -4,7 +4,7 @@
     # unison-ts-mode
   (melpaBuild {
       pname = "unison-ts-mode";
-      version = "20261214";
+      version = "20261112"; # date of commit
       src = pkgs.fetchFromGitHub {
         owner = "fmguerreiro";
         repo = "unison-ts-mode";
