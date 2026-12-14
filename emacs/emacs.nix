@@ -1,5 +1,21 @@
 {pkgs}:
 (pkgs.emacsPackagesFor pkgs.emacs).emacsWithPackages (epkgs: (with epkgs; [
+
+    # unison-ts-mode
+  (melpaBuild {
+      pname = "unison-ts-mode";
+      version = "20261214";
+      src = pkgs.fetchFromGitHub {
+        owner = "fmguerreiro";
+        repo = "unison-ts-mode";
+        rev = "08b47a04cee62b440a680e614febf1e1d1576e06";
+        hash = "sha256-Q8+h851VOIFiVpa9jo+mNa2VQ+qmwbsRM8r2u6YyOhs=";
+      };
+      # elisp dependencies
+      packageRequires = [
+      ];
+    })
+
     # agda2-mode # broken on M1? 2022-05-07
     # pkgs.emacsPackages.proofgeneral_HEAD
     add-node-modules-path
@@ -104,7 +120,6 @@
     typescript-mode
     undo-fu
     unfill
-    unison-ts-mode
     vc-jj
     w3m
     web-mode
