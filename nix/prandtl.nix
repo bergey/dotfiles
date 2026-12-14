@@ -194,6 +194,13 @@
     enable = true;
     extraPackages = (with pkgs; [ swaylock swayidle bemenu networkmanager]);
   };
+  xdg.portal = {
+    enable = true;
+    wlr.enable = true;
+  };
+  systemd.user.services.xdg-desktop-portal-wlr.path = [
+    pkgs.bemenu # or wofi, fuzzel, etc.
+  ];
 
   services.autorandr.enable = true;
 
