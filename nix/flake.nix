@@ -13,9 +13,12 @@
     {
       # TODO these only make sense for Linux, and mostly x86
       # do I really want mapAttrs this way?
+      lib = nixpkgs.lib;
       packages = builtins.mapAttrs (system: pkgs:
         let kits = import ./global.nix { inherit pkgs system; };
         in {
+          emacs-unison = pkgs.emacsPackages.unison-ts-mode;
+
           linux-server = pkgs.buildEnv {
             name = "bergey-linux-server";
             paths = with kits; global ++ linux ++ server;
