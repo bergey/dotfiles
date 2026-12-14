@@ -12,9 +12,16 @@
 
   outputs = {self, nixpkgs, flake-utils, memex}:
     flake-utils.lib.eachSystem [ flake-utils.lib.system.x86_64-linux ] (system:
-      let pkgs = nixpkgs.legacyPackages.${system};
+      let
+        pkgs = import nixpkgs {
+            inherit system;
+            config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [
+              "zoom"
+            ];
+          };
           kits = import ./global.nix { inherit pkgs system; };
       in {
+        inherit pkgs;
         packages = {
           emacs-unison = pkgs.emacsPackages.unison-ts-mode;
 
@@ -30,13 +37,16 @@
 
           prandtl = pkgs.buildEnv {
             name = "bergey-linux-workstation";
-            paths = with kits; global ++ linux ++ workstation ++ linux-workstation ++ nixos;
+            paths = with kits; global ++ linux ++ workstation ++ linux-workstation ++ nixos ++ [pkgs.zoom-us];
           };
 
           default = self.packages.${system}.linux-server;
         };
       }) // {
         lib = nixpkgs.lib;
+        flake-utils = flake-utils.lib;
+        filterAttrs = as: s: nixpkgs.lib.filterAttrs (n: _: nixpkgs.lib.elem n as) s;
+
         nixosConfigurations = {
           prandtl = nixpkgs.lib.nixosSystem {
             modules = [
