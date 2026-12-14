@@ -1,22 +1,21 @@
 {
-  description = "A very basic flake";
+  description = "my home & workstation config";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    flake-utils.url = "github:numtide/flake-utils?ref=main";
     memex = {
       url = "github:bergey/memex?ref=trunk";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = {self, nixpkgs, memex}:
-    {
-      # TODO these only make sense for Linux, and mostly x86
-      # do I really want mapAttrs this way?
-      lib = nixpkgs.lib;
-      packages = builtins.mapAttrs (system: pkgs:
-        let kits = import ./global.nix { inherit pkgs system; };
-        in {
+  outputs = {self, nixpkgs, flake-utils, memex}:
+    flake-utils.lib.eachSystem [ flake-utils.lib.system.x86_64-linux ] (system:
+      let pkgs = nixpkgs.legacyPackages.${system};
+          kits = import ./global.nix { inherit pkgs system; };
+      in {
+        packages = {
           emacs-unison = pkgs.emacsPackages.unison-ts-mode;
 
           linux-server = pkgs.buildEnv {
@@ -35,24 +34,25 @@
           };
 
           default = self.packages.${system}.linux-server;
-        }) nixpkgs.legacyPackages;
-
-      nixosConfigurations = {
-        prandtl = nixpkgs.lib.nixosSystem {
-          modules = [
-            { nixpkgs.overlays = [
-                (self: super: { inherit (memex.packages.x86_64-linux) memex-server; })
-              ]; }
-            ./prandtl.nix
-          ];
         };
+      }) // {
+        lib = nixpkgs.lib;
+        nixosConfigurations = {
+          prandtl = nixpkgs.lib.nixosSystem {
+            modules = [
+              { nixpkgs.overlays = [
+                  (self: super: { inherit (memex.packages.x86_64-linux) memex-server; })
+                ]; }
+              ./prandtl.nix
+            ];
+          };
 
-        vm = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          modules = [
+          vm = nixpkgs.lib.nixosSystem {
+            system = "x86_64-linux";
+            modules = [
               ./vm.nix
-          ];
+            ];
+          };
         };
       };
-    };
 }
