@@ -9,17 +9,6 @@
 
 (setq tags-revert-without-query t)
 
-(defun create-tags (dir-name)
-  "Create tags file."
-  (interactive "DDirectory: ")
-  (let ((ctags
-         (if (equal system-type 'windows-nt)
-             "c:/ProgramData/chocolatey/bin/ctags"
-           "ctags")))
-    (shell-command (format "%s %s"  ctags (directory-file-name dir-name)))))
-
-(time-package 'bergey-smartparens)
-
 (use-package rainbow-delimiters
   :hook (prog-mode)
   :custom (rainbow-delimiters-max-face-count 6)
@@ -63,7 +52,6 @@
 (font-lock-add-keywords 'yaml-mode '(("^ [ -]*" . 'fixed-pitch)))
 
 (use-package eglot
-  :defer t
   :hook
   ((
     go-mode
