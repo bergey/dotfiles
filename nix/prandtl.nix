@@ -57,6 +57,11 @@
     };
     # The global useDHCP flag is deprecated, therefore explicitly set to false here.
     useDHCP = false;
+    wireless = {
+      enable = true;
+      userControlled = true;
+      networks = import ./wireless.nix;
+    };
     hosts = {
       "127.0.0.1" = [ "grafana" "prometheus" ];
     };
@@ -188,21 +193,9 @@
     };
     exportConfiguration = true;
   };
-
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
-
-  # To disable installing GNOME's suite of applications
-  # and only be left with GNOME shell.
-  services.gnome = {
-    core-apps.enable = false;
-    core-developer-tools.enable = false;
-    games.enable = false;
-  };
-  environment.gnome.excludePackages = with pkgs; [ gnome-tour gnome-user-docs ];
-
   # Enable touchpad support.
   services.libinput.enable = true;
+
   programs.sway = {
     enable = true;
     extraPackages = (with pkgs; [ swaylock swayidle bemenu networkmanager]);
