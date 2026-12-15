@@ -72,7 +72,6 @@ let
       # 1Password amphetamine daisydisk karabiner magnet slack spotify xquartz zotero
 
       workstation = with pkgs; [
-        bootstrap.rocq
         aspell
         aspellDicts.en
         bootstrap-prebuild
@@ -81,11 +80,9 @@ let
         direnv
         fastmod
         gnupg
-        google-cloud-sdk
         graphviz
+        jujutsu
         kondo
-        kubectl
-        mkcert
         mise
         mr
         mold
@@ -104,9 +101,6 @@ let
           rev = "6510408d147d8c5e6d76043e899e9251756f6a75";
         })
         typos
-        (rWrapper.override{ packages = with rPackages; [ tidyverse promr ]; })
-        wireshark
-        wrk
         xlsfonts
         yaml2json
         python3.pkgs.yamllint
@@ -119,7 +113,6 @@ let
         id3v2
         imagemagick
         isync
-        jujutsu
         maim # screenshots
         inkscape # broken M1 2022-06-16
         pavucontrol

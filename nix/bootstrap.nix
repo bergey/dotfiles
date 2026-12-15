@@ -116,6 +116,14 @@ in with pkgs; {
     ];
   };
 
+  gcp = mkBootstrap {
+    name = "gcp";
+    paths = [
+      google-cloud-sdk
+      kubectl
+    ];
+  };
+
   haskell = mkBootstrap {
     name = "haskell";
     paths = haskellEnv (haskellPackages.ghcWithPackages
@@ -186,6 +194,15 @@ in with pkgs; {
     ];
   };
 
+  network = mkBootstrap {
+    name = "network";
+    paths = [
+      mkcert
+      wireshark
+      wrk
+    ];
+  };
+
   pandoc = mkBootstrap {
     name = "pandoc";
     paths = [
@@ -207,6 +224,13 @@ in with pkgs; {
       ipython
       python
       uv
+    ];
+  };
+
+  R = mkBootstrap {
+    name = "R";
+    paths = [
+      (rWrapper.override{ packages = with rPackages; [ tidyverse promr ]; })
     ];
   };
 
@@ -251,7 +275,6 @@ in with pkgs; {
       vagrant
     ];
   };
-
 
   latex = mkBootstrap {
     name = "latex";
