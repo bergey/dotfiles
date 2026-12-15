@@ -146,6 +146,19 @@
     };
   };
 
+  # alacritty looks better without
+  # firefox looks better with
+  fonts.fontconfig.localConf = ''
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+<fontconfig>
+
+<match target="font">
+    <test name="family" compare="contains" qual="any"><string>Inconsolata</string></test>
+    <edit name="antialias" mode="assign"><bool>false</bool></edit>
+</match>
+</fontconfig>
+'';
   fonts.packages = with pkgs; [
     gentium
     inconsolata
