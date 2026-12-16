@@ -28,6 +28,14 @@
            (sql-server "localhost")
            (sql-port 5432)
            )
+          (memex-dev
+           (sql-product 'postgres)
+           (sql-database "memex-dev")
+           (sql-user "memex")
+           (sql-password "memex")
+           (sql-server "localhost")
+           (sql-port 5432)
+           )
           ))
 
   (defvar my-sql-replacements nil)
