@@ -232,3 +232,8 @@ bindsym $mod+r mode "resize"
 #         inactive_workspace #32323200 #32323200 #5c5c5c
 #     }
 # }
+
+# default colors from https://i3wm.org/docs/userguide.html#client_colors
+
+# class                 border  backgr. text    indicator child_border
+client.focused          #0be37a #246c01 #ffffff #2e9ef4   #246c01
