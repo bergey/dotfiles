@@ -1,5 +1,9 @@
 # -*- mode: sh; -*-
 
+# https://unix.stackexchange.com/questions/616676/set-net-wm-name-to-the-currently-running-command-in-linux
+# also has a bash hook to name based on current command
+alias rename="printf '\033]2;%s\033\\'"
+
 alias duh='du -shc *'
 alias largest='du -shc * | sort -h'
 
