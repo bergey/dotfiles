@@ -101,6 +101,7 @@ let
           rev = "6510408d147d8c5e6d76043e899e9251756f6a75";
         })
         typos
+        watchexec
         xlsfonts
         yaml2json
         python3.pkgs.yamllint
