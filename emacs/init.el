@@ -34,6 +34,7 @@
                  ;; programming
                  picklebush
                  bergey-coding
+                 bergey-smartparens
                  bergey-c
                  bergey-fsharp
                  bergey-haskell
