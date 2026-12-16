@@ -77,6 +77,7 @@ let
         bootstrap-prebuild
         cargo-dist
         cargo-geiger
+        cargo-edit
         direnv
         fastmod
         gnupg
