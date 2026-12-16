@@ -1,0 +1,13 @@
+
+[active/memex]
+checkout =
+  git clone 'git@github.com:bergey/memex.git' 'memex'
+  jj git init
+
+[active/draft]
+checkout = git clone 'git@github.com:bergey/draft.git' 'draft'
+
+[active/knotwork]
+checkout =
+  git clone 'git@tangled.org:did:plc:ldkb4xsbe4333fj626aytlwg' 'knotwork'
+  jj git init
