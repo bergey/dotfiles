@@ -2,7 +2,10 @@
 [active/memex]
 checkout =
   git clone 'git@github.com:bergey/memex.git' 'memex'
+  cd memex
   jj git init
+  jj b track trunk@origin
+update = jj git fetch
 
 [active/draft]
 checkout = git clone 'git@github.com:bergey/draft.git' 'draft'
@@ -10,19 +13,34 @@ checkout = git clone 'git@github.com:bergey/draft.git' 'draft'
 [active/knotwork]
 checkout =
   git clone 'git@tangled.org:did:plc:ldkb4xsbe4333fj626aytlwg' 'knotwork'
+  cd knotwork
   jj git init
+  jj b track trunk@origin
+update = jj git fetch
 
-[records/clematis]
-checkout = git clone 'git@github.com:bergey/clematis-systems.git' 'clematis'
+[active/tshs]
+checkout =
+  git clone 'git@tangled.org:did:plc:ifsgecagoki7fhfrym3xxtpd' 'tshs'
+  cd tshs
+  jj git init
+  jj b track trunk@origin
+update = jj git fetch
 
-[code/active/tshs]
-checkout = git clone 'git@tangled.org:did:plc:ifsgecagoki7fhfrym3xxtpd' 'tshs'
-
-[code/active/picklebush]
+[active/picklebush]
 checkout = git clone 'git@github.com:bergey/picklebush.git' 'picklebush'
 
-[code/active/ids]
-checkout = git clone 'git@tangled.org:did:plc:ay626kxcmuj5hm66if3yciqx' 'ids'
+[active/ids]
+checkout =
+  git clone 'git@tangled.org:did:plc:ay626kxcmuj5hm66if3yciqx' 'ids'
+  cd ids
+  jj git init
+  jj b track trunk@origin
+update = jj git fetch
 
-[code/active/rustdoc-org]
-checkout = git clone 'git@tangled.org:did:plc:qywmofeloasmnxybmbjfhgbo' 'rustdoc-org'
+[active/rustdoc-org]
+checkout =
+  git clone 'git@tangled.org:did:plc:qywmofeloasmnxybmbjfhgbo' 'rustdoc-org'
+  cd rustdoc-org
+  jj git init
+  jj b track trunk@origin
+update = jj git fetch
