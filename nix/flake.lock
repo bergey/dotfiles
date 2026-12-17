@@ -27,11 +27,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796833331,
-        "narHash": "sha256-y/U6LpVm1p5Q5XsV8nA8JwyVHSZaFDvPeXWwBaAwryE=",
+        "lastModified": 1797515184,
+        "narHash": "sha256-nG/SI+CqTipzoWClJO0row4iCTwxcdm2QvAwG+oDTk4=",
         "owner": "bergey",
         "repo": "memex",
-        "rev": "3bb66e15cd6e8dd78e88ed37025195eb20fea52a",
+        "rev": "826b9e1061e4938cc4559b429931b7445a10513c",
         "type": "github"
       },
       "original": {
