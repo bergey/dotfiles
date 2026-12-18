@@ -1,3 +1,8 @@
 [records/clematis]
-checkout = git clone 'git@github.com:bergey/clematis-systems.git' 'clematis'
+checkout =
+  git clone 'git@github.com:bergey/clematis-systems.git' 'clematis'
+  cd clematis
+  jj git init
+  jj b track trunk@origin
+update = jj git fetch
 
