@@ -36,6 +36,9 @@
            (sql-server "localhost")
            (sql-port 5432)
            )
+          (zotero
+           (sql-product 'sqlite)
+           (sql-database "~/Zotero/zotero.sqlite"))
           ))
 
   (defvar my-sql-replacements nil)
