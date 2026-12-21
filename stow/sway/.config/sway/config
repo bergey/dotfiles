@@ -135,6 +135,7 @@ input <identifier> xkb_model "pc101"
     bindsym $mod+o workspace number 2
     bindsym $mod+e workspace number 3
     bindsym $mod+u workspace number 4
+    bindsym $mod+i workspace number 5
     # Move focused container to workspace
     bindsym $mod+Shift+1 move container to workspace number 1
     bindsym $mod+Shift+2 move container to workspace number 2
@@ -166,7 +167,7 @@ input <identifier> xkb_model "pc101"
     bindsym $mod+f fullscreen
 
     # Toggle the current focus between tiling and floating mode
-    bindsym $mod+Shift+space floating toggle
+    bindsym $mod+Shift+f floating toggle
 
     # Swap focus between the tiling area and the floating area
     bindsym $mod+space focus mode_toggle
