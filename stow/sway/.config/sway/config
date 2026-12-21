@@ -116,6 +116,13 @@ input <identifier> xkb_model "pc101"
     bindsym $mod+Shift+Down move down
     bindsym $mod+Shift+Up move up
     bindsym $mod+Shift+Right move right
+
+  # between monitors
+  bindsym $mod+Comma focus output left
+  bindsym $mod+Period focus output right
+  bindsym $mod+Shift+Comma move workspace to output left
+  bindsym $mod+Shift+Period move workspace to output right
+
 #
 # Workspaces:
 #
