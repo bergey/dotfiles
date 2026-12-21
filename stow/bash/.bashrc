@@ -218,3 +218,13 @@ function docker_prune {
 if type kustomize 2> /dev/null
 then source <(kustomize completion bash)
 fi
+
+function volume {
+    # wpctl is part of pipewire
+    case $1 in
+        "--help") ;&
+        "-h") wpctl --help;;
+        "") wpctl get-volume @DEFAULT_SINK@ ;;
+        *) wpctl set-volume @DEFAULT_SINK@ $1 ;;
+    esac
+}
