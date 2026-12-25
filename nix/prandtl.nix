@@ -65,9 +65,8 @@
     hosts = {
       "127.0.0.1" = [ "grafana" "prometheus" ];
     };
-    # Open ports in the firewall.
-    firewall.allowedTCPPorts = [ 80 8810 ];
-    # firewall.allowedUDPPorts = [ ... ];
+    # Open ports in the firewall, only on wired ethernet
+    firewall.interfaces."enp0s25".allowedTCPPorts = [ 80 443 ];
   };
 
   # Select internationalisation properties.
