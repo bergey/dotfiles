@@ -79,7 +79,11 @@ let
         cargo-geiger
         cargo-edit
         direnv
-        fastmod
+        (pinned { # 2026-12-25 tests fail, hold back
+          package = p: p.fastmod;
+          sha256 = "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=";
+          rev = "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
+        })
         gnupg
         graphviz
         jujutsu
