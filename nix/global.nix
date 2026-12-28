@@ -114,6 +114,7 @@ let
 
       linux-workstation = with pkgs; [
         alacritty
+        cook-cli
         crawl
         firefox
         gphoto2

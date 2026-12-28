@@ -16,6 +16,20 @@
       ];
     })
 
+  (melpaBuild {
+    pname = "cook-mode";
+    version = "20261112"; # date of commit
+    src = pkgs.fetchFromGitHub {
+      owner = "cooklang";
+      repo = "cook-mode";
+      rev = "249d195a5da5864ed6923fa34e89c2cc6f754740";
+      hash = "sha256-ULLc0auJ/Gr4sbL/I6iQxlHOs6spBxafjYQqRhZA3Bk=";
+    };
+    # elisp dependencies
+    packageRequires = [
+    ];
+  })
+
     # agda2-mode # broken on M1? 2022-05-07
     # pkgs.emacsPackages.proofgeneral_HEAD
     add-node-modules-path
