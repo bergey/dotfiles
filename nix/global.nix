@@ -115,6 +115,7 @@ let
       linux-workstation = with pkgs; [
         alacritty
         crawl
+        firefox
         gphoto2
         id3v2
         imagemagick
@@ -138,7 +139,6 @@ let
       # some things don't work on ubuntu?
       nixos = with pkgs; [
         calibre
-        firefox
         # dropbox-cli # unfree
       ];
 
