@@ -75,9 +75,6 @@ let
         aspell
         aspellDicts.en
         bootstrap-prebuild
-        cargo-dist
-        cargo-geiger
-        cargo-edit
         direnv
         (pinned { # 2026-12-25 tests fail, hold back
           package = p: p.fastmod;
@@ -96,7 +93,6 @@ let
         nix-tree
         oranda
         ripgrep
-        rustup
         sqlite
         stow
         textql
@@ -110,6 +106,17 @@ let
         xlsfonts
         yaml2json
         python3.pkgs.yamllint
+      ];
+
+      rust = with pkgs; [
+        cargo-deny
+        cargo-dist
+        cargo-edit
+        cargo-geiger
+        cargo-nextest
+        rustup
+        sqlx-cli
+        wasm-pack
       ];
 
       linux-workstation = with pkgs; [

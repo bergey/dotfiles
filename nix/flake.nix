@@ -32,12 +32,12 @@
 
           austenite = pkgs.buildEnv {
             name = "bergey-austenite";
-            paths = with kits; global ++ linux ++ workstation ++ linux-workstation;
+            paths = with kits; global ++ linux ++ workstation ++ linux-workstation ++ rust;
           };
 
           prandtl = pkgs.buildEnv {
             name = "bergey-linux-workstation";
-            paths = with kits; global ++ linux ++ workstation ++ linux-workstation ++ nixos ++ [pkgs.zoom-us];
+            paths = with kits; global ++ linux ++ workstation ++ linux-workstation ++ nixos ++ rust ++ [pkgs.zoom-us];
           };
 
           default = self.packages.${system}.linux-server;
