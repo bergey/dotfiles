@@ -109,4 +109,8 @@
   :mode ("\\.u\\'" "\\.unison\\'")
   )
 
+(use-package cook-mode
+  :mode (rx ".cook" string-end)
+  )
+
 (provide 'bergey-languages)
